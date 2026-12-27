@@ -7,6 +7,8 @@
 ![OpenCode](https://img.shields.io/badge/OpenCode-demo_passed-267054)
 ![MIT](https://img.shields.io/badge/license-MIT-5A4678)
 
+Turn meeting notes and architecture decision records (ADRs) into a dated decision log. Trace owners, reversals, conflicting accounts and open questions to exact source lines. [View decision-trace on skills.sh](https://skills.sh/quasarier/agent-skills/decision-trace)
+
 What did we agree to, who owns it, and what changed? This Codex skill turns meeting notes and decision records into a dated Markdown register. Each entry links back to the lines that support it.
 
 ## Example · How long do exports last?

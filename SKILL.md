@@ -1,6 +1,6 @@
 ---
 name: decision-trace
-description: Reconstruct decisions, reversals, competing accounts and unresolved questions from meeting notes and decision records. Produce a dated register with exact source lines and a history of superseded choices.
+description: Turn meeting notes and architecture decision records (ADRs) into a dated decision log. Trace owners, reversals, conflicting accounts and open questions to exact source lines.
 ---
 
 Read the supplied notes and records as evidence. Identify the requested scope and cutoff. Keep stable IDs when updating a register. Use the date of the documented event, flag uncertain dates and distinguish planned effective dates from meeting dates. Preserve original sources. Use authorized local text or Markdown copies with stable line numbers.
