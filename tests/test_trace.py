@@ -74,7 +74,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_adopt_and_multiline(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             (root/"review notes.txt").write_text("Proposal A\nAdopt A\nOwner Jo\n")
             events = [dict(id="P",date="2026-01-01",kind="proposal",summary="A",
                            source="review notes.txt",line=1,quote="Proposal A"),
