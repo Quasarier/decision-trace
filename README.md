@@ -1,5 +1,11 @@
 # decision-trace
 
+[![Tests](https://github.com/Quasarier/decision-trace/actions/workflows/test.yml/badge.svg)](https://github.com/Quasarier/decision-trace/actions/workflows/test.yml)
+![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-275D51)
+![Codex](https://img.shields.io/badge/Codex-output_checked-285D88)
+![Copilot](https://img.shields.io/badge/Copilot-skill_loaded-285D88)
+![MIT](https://img.shields.io/badge/license-MIT-5A4678)
+
 What did we agree to, who owns it, and what changed? This Codex skill turns meeting notes and decision records into a dated Markdown register. Each entry links back to the lines that support it.
 
 ## Example · How long do exports last?
@@ -24,15 +30,30 @@ python scripts/trace.py examples/events.json --as-of 2026-04-08 --output example
 
 The cutoff includes the specified day. Output paths must be new. Without an output path, the helper writes UTF-8 Markdown to stdout with links relative to the ledger folder. With an output path, links are relative to the report.
 
-## Install for Codex
+## Install
 
-Clone into your personal skills directory and start a fresh session.
+Run this from a project root with Git, Node.js 22+ and npm. It copies this skill into the project. Remove agent names you do not use. Review existing same-name folders before updating.
 
 ```sh
-git clone https://github.com/Quasarier/decision-trace.git ~/.agents/skills/decision-trace
+npx --yes skills@1.12.2 add Quasarier/agent-skills --skill decision-trace --agent codex claude-code github-copilot opencode --copy -y
 ```
 
-Try “Use $decision-trace on the planning notes and ADRs in examples/sources. Show what was disputed on April 8 and what changed by April 12. Cite each decision.”
+For manual installation, copy the whole skill folder into the parent directory below. Start a new session in the project.
+
+| Agent | Project directory | How to use |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | Type `$` and choose the skill. |
+| Claude Code | `.claude/skills/` | Enter `/decision-trace` followed by the task. |
+| GitHub Copilot CLI | `.agents/skills/` | Check `copilot skill list` and request the skill by name. |
+| OpenCode | `.agents/skills/` | Ask the agent to load the skill by name. |
+
+## Demo
+
+From the skill directory, ask “Which decision was disputed on April 8?”
+
+**Sample result** · D2 has conflicting export retention periods of 7 and 30 days.
+
+[View all six skills and compatibility details](https://github.com/Quasarier/agent-skills#compatibility)
 
 ## How the register works
 
