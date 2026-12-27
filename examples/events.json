@@ -1,0 +1,120 @@
+[
+  {
+    "id": "P1",
+    "date": "2026-04-02",
+    "kind": "proposal",
+    "summary": "Open the beta to everyone on May 1.",
+    "source": "sources/planning.md",
+    "line": 3,
+    "quote": "Maya proposed opening the beta to everyone on May 1."
+  },
+  {
+    "id": "D1",
+    "date": "2026-04-02",
+    "kind": "decision",
+    "summary": "Cap the beta at 20 teams due to support capacity.",
+    "source": "sources/planning.md",
+    "line": 4,
+    "quote": "Decision: Limit the beta to 20 teams while support capacity is low. Owner: Sam.",
+    "owner": "Sam"
+  },
+  {
+    "id": "Q1",
+    "date": "2026-04-02",
+    "kind": "question",
+    "summary": "Who covers weekends?",
+    "source": "sources/planning.md",
+    "line": 5,
+    "quote": "Who will handle weekend support?"
+  },
+  {
+    "id": "D2",
+    "date": "2026-04-04",
+    "kind": "decision",
+    "summary": "Retain exports for 30 days.",
+    "source": "sources/adr-01.md",
+    "line": 3,
+    "quote": "Decision: Store exports for 30 days. Owner: Noor.",
+    "owner": "Noor"
+  },
+  {
+    "id": "D3",
+    "date": "2026-04-04",
+    "kind": "decision",
+    "summary": "Send invitations by email.",
+    "source": "sources/adr-01.md",
+    "line": 4,
+    "quote": "Decision: Use email invitations. Owner: Lee.",
+    "owner": "Lee"
+  },
+  {
+    "id": "R1",
+    "date": "2026-04-08",
+    "kind": "reject",
+    "summary": "Reject the public beta due to staffing limits.",
+    "source": "sources/operations.md",
+    "line": 3,
+    "quote": "We rejected the public beta proposal because staffing is limited.",
+    "target": "P1"
+  },
+  {
+    "id": "C1",
+    "date": "2026-04-08",
+    "kind": "dispute",
+    "summary": "Support reports a seven-day export limit.",
+    "source": "sources/operations.md",
+    "line": 4,
+    "quote": "Support says exports expire after 7 days, contradicting ADR 01.",
+    "target": "D2"
+  },
+  {
+    "id": "A1",
+    "date": "2026-04-08",
+    "kind": "answer",
+    "summary": "The on-call team covers weekends.",
+    "source": "sources/operations.md",
+    "line": 5,
+    "quote": "Weekend coverage will be handled by the on-call team.",
+    "target": "Q1"
+  },
+  {
+    "id": "Q2",
+    "date": "2026-04-08",
+    "kind": "question",
+    "summary": "Should partner accounts be included?",
+    "source": "sources/operations.md",
+    "line": 6,
+    "quote": "Should the beta include partner accounts?"
+  },
+  {
+    "id": "C2",
+    "date": "2026-04-12",
+    "kind": "confirm",
+    "summary": "Confirm 30 days for exports. Seven days applies to previews.",
+    "source": "sources/adr-02.md",
+    "line": 3,
+    "quote": "The seven-day limit applies to previews only. Export retention remains 30 days.",
+    "target": "D2"
+  },
+  {
+    "id": "D4",
+    "date": "2026-04-12",
+    "kind": "replace",
+    "summary": "Raise the cap to 50 teams after hiring two support agents.",
+    "source": "sources/adr-02.md",
+    "line": 4,
+    "quote": "Replace the 20-team cap with 50 teams after hiring two support agents. Owner: Sam.",
+    "target": "D1",
+    "owner": "Sam"
+  },
+  {
+    "id": "W1",
+    "date": "2026-04-12",
+    "kind": "withdraw",
+    "summary": "Withdraw email invitations pending privacy review.",
+    "source": "sources/adr-02.md",
+    "line": 5,
+    "quote": "Withdraw the email invitation decision pending a privacy review.",
+    "target": "D3"
+  }
+]

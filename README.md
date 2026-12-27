@@ -1,0 +1,60 @@
+# decision-trace
+
+What did we agree to, who owns it, and what changed? This Codex skill turns meeting notes and decision records into a dated Markdown register. Each entry links back to the lines that support it.
+
+## Example · How long do exports last?
+
+On April 4, the team approved 30 days. On April 8, support reported seven days. A later decision record clarified that the shorter limit applied only to previews.
+
+| Snapshot | Export retention | Beta access | Invitations |
+| --- | --- | --- | --- |
+| [April 8](examples/april-08.md) | Disputed | 20 teams | Email |
+| [April 12](examples/register.md) | 30 days confirmed | Raise to 50 after hiring two support agents | Email decision withdrawn |
+
+The public beta proposal was rejected. Whether partner accounts qualify remains open. Inspect the [four source documents](examples/sources) and [12 events](examples/events.json) to follow the evidence.
+
+## Try it
+
+Use Python 3.11+ with the standard library. From the repository root run
+
+```sh
+python scripts/trace.py examples/events.json
+python scripts/trace.py examples/events.json --as-of 2026-04-08 --output examples/snapshot.md
+```
+
+The cutoff includes the specified day. Output paths must be new. Without an output path, the helper writes UTF-8 Markdown to stdout with links relative to the ledger folder. With an output path, links are relative to the report.
+
+## Install for Codex
+
+Clone into your personal skills directory and start a fresh session.
+
+```sh
+git clone https://github.com/Quasarier/decision-trace.git ~/.agents/skills/decision-trace
+```
+
+Try “Use $decision-trace on the planning notes and ADRs in examples/sources. Show what was disputed on April 8 and what changed by April 12. Cite each decision.”
+
+## How the register works
+
+The agent reads the notes, interprets claims and prepares an ordered JSON array. The helper validates quotations and transitions, then renders the history. For direct CLI use, follow the [sample ledger](examples/events.json).
+
+Each event needs a unique id beginning with a letter, a YYYY-MM-DD date, kind, summary, source, line and quote. Use only ASCII letters, digits and hyphens in IDs. Source paths point to UTF-8 .md or .txt files within the ledger folder. Line numbers start at one. Copy complete consecutive lines exactly, separating them with JSON newline escapes. An optional owner on a new decision must appear verbatim in its quote.
+
+| Kind | Target | Result |
+| --- | --- | --- |
+| decision, proposal, question | Omit | Create a current decision, pending proposal or open question |
+| adopt, reject | Pending proposal ID | Close proposal and, for adoption, create a decision |
+| replace, withdraw | Current or disputed decision ID | Retire the decision and, for replacement, create its successor |
+| dispute | Current decision ID | Move it out of the current list pending clarification |
+| confirm | Disputed decision ID | Restore it to current |
+| answer | Open question ID | Close the question |
+
+Use chronological order and place targets before follow-ups on the same day. A single dispute can summarize competing reports. Current means the latest recorded decision, including any conditions. Actual implementation requires separate evidence.
+
+Keep dated source copies stable. Edited lines can invalidate earlier citations. A matching quote proves textual agreement only. Review ownership, dates, scope, authority and whether the source supports the summary. Reports embed excerpts, so share them with the same care as the notes.
+
+## Development
+
+Run `python -m unittest discover -s tests -v`. The tests exercise both snapshots, multiline evidence, invalid targets, altered sources and chronology. The included notes and names are fictional.
+
+MIT licensed.
